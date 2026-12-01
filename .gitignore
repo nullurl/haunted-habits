@@ -1,0 +1,4 @@
+# Local clutter only. .kiro/ is committed on purpose — never ignore it.
+.DS_Store
+Thumbs.db
+*.log

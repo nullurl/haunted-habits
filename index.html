@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haunted Habits — Track habits, raise your streaks from the dead</title>
+<meta name="description" content="Haunted Habits is a spooky habit tracker. Add habits, check them off daily, grow streaks, and watch your week come alive. All data stays in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="fog fog-a"></div>
+<div class="fog fog-b"></div>
+
+<header class="site-header">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="header-text">
+    <h1>Haunted Habits</h1>
+    <p class="tagline">Small habits, kept alive — one night at a time.</p>
+  </div>
+  <div class="header-date" id="todayLabel"></div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Overview">
+    <div class="stat-card">
+      <span class="stat-num" id="statDoneToday">0</span>
+      <span class="stat-label">done today</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="statWeekPct">0%</span>
+      <span class="stat-label">this week</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="statBestStreak">0</span>
+      <span class="stat-label">best streak</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="statTotal">0</span>
+      <span class="stat-label">total check-ins</span>
+    </div>
+  </section>
+
+  <section class="week-bar" aria-label="Weekly progress">
+    <div class="week-bar-head">
+      <h2>This week's haunting</h2>
+      <span id="weekRange"></span>
+    </div>
+    <div class="week-progress"><div class="week-progress-fill" id="weekFill"></div></div>
+    <p class="week-progress-text" id="weekText"></p>
+  </section>
+
+  <section class="add-habit" aria-label="Add a habit">
+    <h2>Summon a new habit</h2>
+    <form id="addForm">
+      <input id="habitName" type="text" maxlength="60" placeholder="e.g. Read 20 pages before midnight" autocomplete="off" required>
+      <div class="icon-picker" id="iconPicker" role="radiogroup" aria-label="Choose an icon"></div>
+      <button type="submit" class="btn-summon">Summon habit</button>
+    </form>
+    <p class="hint">Pick a spirit to guard your habit. Data lives only in this browser (localStorage) — no account, no server.</p>
+  </section>
+
+  <section class="habits" aria-label="Your habits">
+    <div class="habits-head">
+      <h2>Your haunts</h2>
+      <span id="habitCount"></span>
+    </div>
+    <ul class="habit-list" id="habitList"></ul>
+    <div class="empty" id="emptyState" hidden>
+      <p class="empty-ghost" aria-hidden="true">👻</p>
+      <p>No habits haunting this place yet.<br>Summon one above to begin.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Haunted Habits — a single static page. Your data never leaves your device.</p>
+    <p><button class="link-btn" id="resetBtn" type="button">Reset all data</button> · <button class="link-btn" id="seedBtn" type="button">Restore sample habits</button></p>
+  </footer>
+</main>
+
+<template id="habitTemplate">
+  <li class="habit-card">
+    <div class="habit-main">
+      <span class="habit-icon"></span>
+      <div class="habit-info">
+        <h3 class="habit-name"></h3>
+        <p class="habit-meta"></p>
+      </div>
+      <button class="btn-today" type="button" aria-pressed="false">
+        <span class="btn-today-mark" aria-hidden="true"></span>
+        <span class="btn-today-label">Done today</span>
+      </button>
+      <button class="btn-delete" type="button" title="Banish this habit" aria-label="Delete habit">✕</button>
+    </div>
+    <div class="habit-week" role="group" aria-label="This week"></div>
+  </li>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
